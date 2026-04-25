@@ -1,8 +1,58 @@
 <html>
 <head>
   <title>Workshop Registration</title>
- 
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      margin: 20px;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    form {
+      width: 350px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .section {
+      margin-bottom: 15px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    input[type="radio"] {
+      width: auto;
+      margin-right: 5px;
+    }
+
+    input[type="submit"] {
+      background-color: green;
+      color: white;
+      border: none;
+      cursor: pointer;
+      padding: 10px;
+    }
+
+    input[type="submit"]:hover {
+      background-color: darkgreen;
+    }
+  </style>
+
 </head>
+
 <body>
 
 <h2>Workshop Registration</h2>
@@ -16,6 +66,7 @@
     <label>Email:</label><br>
     <input type="email" name="email"><br><br>
   </div>
+
   <div class="section">
     <h3>Payment Method</h3>
     <input type="radio" name="payment" value="card"> Credit Card<br>
@@ -33,7 +84,8 @@
     <label>CVV:</label><br>
     <input type="password" name="cvv"><br><br>
   </div>
-<div class="section">
+
+  <div class="section">
     <h4>Net Banking Details</h4>
     <label>Select Bank:</label><br>
     <select name="bank">
@@ -44,7 +96,7 @@
     </select><br><br>
   </div>
 
-  <input type="submit" value ="submit" onclick="alert('Form submitted!')">
+  <input type="submit" value="Submit" onclick="alert('Form submitted!')">
 </form>
 
 </body>
