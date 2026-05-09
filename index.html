@@ -1,103 +1,363 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <title>Workshop Registration</title>
+<meta charset="UTF-8">
+<title>Workshop Registration Website</title>
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #f2f2f2;
-      margin: 20px;
-    }
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #f5f5f5;
+}
 
-    h2 {
-      text-align: center;
-    }
+/* NAVBAR */
+nav {
+  background: #222;
+  padding: 15px;
+  text-align: center;
+}
 
-    form {
-      width: 350px;
-      margin: auto;
-      background: white;
-      padding: 20px;
-      border-radius: 8px;
-    }
+nav a {
+  color: white;
+  margin: 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
 
-    .section {
-      margin-bottom: 15px;
-    }
+nav a:hover {
+  color: #00ffcc;
+}
 
-    input, select {
-      width: 100%;
-      padding: 8px;
-      margin-top: 5px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-    }
+/* HERO */
+.hero {
+  background: linear-gradient(to right, #0066ff, #00ccff);
+  color: white;
+  padding: 60px;
+  text-align: center;
+}
 
-    input[type="radio"] {
-      width: auto;
-      margin-right: 5px;
-    }
+/* SECTIONS */
+section {
+  padding: 40px;
+  text-align: center;
+}
 
-    input[type="submit"] {
-      background-color: green;
-      color: white;
-      border: none;
-      cursor: pointer;
-      padding: 10px;
-    }
+/* CARDS */
+.card {
+  background: white;
+  margin: 20px auto;
+  padding: 20px;
+  width: 70%;
+  border-radius: 10px;
+  box-shadow: 0 0 10px gray;
+}
 
-    input[type="submit"]:hover {
-      background-color: darkgreen;
-    }
-  </style>
+/* SPEAKERS */
+.speakers {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.speaker {
+  background: white;
+  padding: 15px;
+  width: 200px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px lightgray;
+}
+
+/* TABLE */
+table {
+  margin: auto;
+  border-collapse: collapse;
+  width: 60%;
+}
+
+table, th, td {
+  border: 1px solid black;
+  padding: 10px;
+}
+
+/* FORM */
+form {
+  width: 350px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px gray;
+}
+
+input, select {
+  width: 100%;
+  padding: 8px;
+  margin: 8px 0;
+}
+
+/* BUTTON */
+button {
+  padding: 10px;
+  width: 100%;
+  background: green;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background: darkgreen;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  margin-top: 10px;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  cursor: pointer;
+  background: lightgray;
+  text-align: center;
+}
+
+.tab.active {
+  background: green;
+  color: white;
+}
+
+.tab-content {
+  display: none;
+  margin-top: 15px;
+}
+
+.active-content {
+  display: block;
+}
+
+/* FOOTER */
+footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+</style>
+
+<script>
+function showTab(id, element) {
+
+  let contents = document.getElementsByClassName("tab-content");
+  let tabs = document.getElementsByClassName("tab");
+
+  for (let c of contents) {
+    c.classList.remove("active-content");
+  }
+
+  for (let t of tabs) {
+    t.classList.remove("active");
+  }
+
+  document.getElementById(id).classList.add("active-content");
+  element.classList.add("active");
+}
+
+function submitForm() {
+
+  alert("✅ Form Filled Successfully!\n✅ Registration Successful!");
+
+}
+</script>
 
 </head>
 
 <body>
 
-<h2>Workshop Registration</h2>
+<!-- NAV -->
+<nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#schedule">Schedule</a>
+  <a href="#speakers">Speakers</a>
+  <a href="#faq">FAQ</a>
+  <a href="#register">Register</a>
+</nav>
 
-<form>
-  <div class="section">
+<!-- HERO -->
+<div class="hero" id="home">
+  <h1>Tech Workshop 2026</h1>
+  <p>Build Real Projects | Learn Modern Web Development</p>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="card">
+    <h2>About Workshop</h2>
+    <p>
+      This workshop focuses on HTML5, CSS3, JavaScript and 
+      real-world project building for beginners and developers.
+    </p>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <div class="card">
+    <h2>Workshop Schedule</h2>
+
+    <table>
+      <tr>
+        <th>Day</th>
+        <th>Topic</th>
+      </tr>
+
+      <tr>
+        <td>Day 1</td>
+        <td>HTML & CSS</td>
+      </tr>
+
+      <tr>
+        <td>Day 2</td>
+        <td>JavaScript</td>
+      </tr>
+
+      <tr>
+        <td>Day 3</td>
+        <td>Project Building</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- SPEAKERS -->
+<section id="speakers">
+  <h2>Speakers</h2>
+
+  <div class="speakers">
+
+    <div class="speaker">
+      <h4>John Doe</h4>
+      <p>Frontend Expert</p>
+    </div>
+
+    <div class="speaker">
+      <h4>Jane Smith</h4>
+      <p>UI Designer</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="card">
+
+    <h2>FAQ</h2>
+
+    <details>
+      <summary>Who can join?</summary>
+      <p>Anyone interested in web development.</p>
+    </details>
+
+    <br>
+
+    <details>
+      <summary>Is certificate provided?</summary>
+      <p>Yes, certificate will be provided after completion.</p>
+    </details>
+
+  </div>
+</section>
+
+<!-- REGISTRATION -->
+<section id="register">
+
+  <h2>Register & Payment</h2>
+
+  <form onsubmit="submitForm(); return false;">
+
     <h3>Personal Details</h3>
-    <label>Name:</label><br>
-    <input type="text" name="name"><br><br>
 
-    <label>Email:</label><br>
-    <input type="email" name="email"><br><br>
-  </div>
+    <input type="text" placeholder="Full Name" required>
 
-  <div class="section">
-    <h3>Payment Method</h3>
-    <input type="radio" name="payment" value="card"> Credit Card<br>
-    <input type="radio" name="payment" value="netbanking"> Net Banking<br><br>
-  </div>
+    <input type="email" placeholder="Email Address" required>
 
-  <div class="section">
-    <h4>Credit Card Details</h4>
-    <label>Card Number:</label><br>
-    <input type="text" name="card_number"><br><br>
+    <!-- TABS -->
+    <div class="tabs">
 
-    <label>Expiry Date:</label><br>
-    <input type="month" name="expiry"><br><br>
+      <div class="tab active" onclick="showTab('card', this)">
+        Card
+      </div>
 
-    <label>CVV:</label><br>
-    <input type="password" name="cvv"><br><br>
-  </div>
+      <div class="tab" onclick="showTab('net', this)">
+        Net Banking
+      </div>
 
-  <div class="section">
-    <h4>Net Banking Details</h4>
-    <label>Select Bank:</label><br>
-    <select name="bank">
-        <option>State Bank of India</option>
-        <option>HDFC Bank</option>
-        <option>ICICI Bank</option>
-        <option>Axis Bank</option>
-    </select><br><br>
-  </div>
+      <div class="tab" onclick="showTab('upi', this)">
+        UPI
+      </div>
 
-  <input type="submit" value="Submit" onclick="alert('Form submitted!')">
-</form>
+    </div>
+
+    <!-- CARD -->
+    <div id="card" class="tab-content active-content">
+
+      <input 
+        type="text" 
+        placeholder="Card Number"
+        pattern="[0-9]{16}"
+        required
+      >
+
+      <input type="month" required>
+
+      <input 
+        type="password" 
+        placeholder="CVV"
+        pattern="[0-9]{3}"
+        required
+      >
+
+    </div>
+
+    <!-- NET BANKING -->
+    <div id="net" class="tab-content">
+
+      <select required>
+        <option value="">Select Bank</option>
+        <option>SBI</option>
+        <option>HDFC</option>
+        <option>ICICI</option>
+      </select>
+
+    </div>
+
+    <!-- UPI -->
+    <div id="upi" class="tab-content">
+
+      <input 
+        type="text" 
+        placeholder="Enter UPI ID"
+      >
+
+    </div>
+
+    <button type="submit">
+      Register & Pay
+    </button>
+
+  </form>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Workshop | Designed by Student</p>
+</footer>
 
 </body>
 </html>
